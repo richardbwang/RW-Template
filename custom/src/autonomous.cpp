@@ -857,57 +857,65 @@ void lc_2pin(){
 void A_2pin(){
   
   x_pos = 0;
-  y_pos = 0;
-  driveTo(1.5,500);
-  
+  y_pos = 1;
+
+  turnToAngle(-30,500);
   toggle_group.spin(fwd,12,volt);
   wait(700,msec);
   toggle_group.stop();
+  turnToAngle(0,500);
 
-  //toggle_group ends and pathing begins
+  //idk what the point of this is but it works
+  driveTo(1.5,500);
+  //toggling ends and pathing begins
 
+
+  //score preload
   lift.spin(fwd,12,volt);
-  wait(750,msec);
+  wait(150,msec);
   lift.stop(hold);
-   //step_BA_2pin++; //1
 
-  moveToPoint(15,12,1,2500,true,10);
+  moveToPoint(16,13,1,2500,true,8);
+
   lift.spin(reverse,12,volt);
-  wait(750,msec);
+  wait(250,msec);
   lift.stop(hold);
-  
-  //step_BA_2pin++; //2
-  
+
   wait(500,msec);
 
   claw.spin(reverse,12,volt);
-
   wait(1,sec);
 
+  //back up
   driveTo(-14,500);
-  return;  //ends function
   
   lift.spin(fwd,12,volt);
-  wait(750,msec);
+  wait(50,msec);
+  lift.stop();
+  wait(250,msec);
+
+  //go to 2nd pin
+  claw.spin(reverse,12,volt);
+  wait(250,msec);
+
+  moveToPoint(10,28,1,3000,false,8);
+  wait(250,msec);
+  moveToPoint(20,38,1,1500,false,2);
+  claw.spin(fwd,12,volt);
+  wait(100,msec);
+  lift.spin(fwd,12,volt);
+  wait(315,msec);
   lift.stop();
   
-
-  //step_BA_2pin++; //3
-
-
-  moveToPoint(12,30,1,1000,false);
-  moveToPoint(16,34,1,1500,true,6);
-  claw.spin(fwd,12,volt);
-
   wait(0.5,sec);
-    lift.spin(reverse,12,volt);
-    wait(750,msec);
-    lift.stop();
-    //step_BA_2pin++; //4
-  turnToAngle(270,500);
-  moveToPoint(15,12,1,2000,true,6);
-  lift.spin(fwd,12,volt);     //step_BA_2pin++; //5
-  wait(750,msec);
+  lift.stop();
+
+  //score 2nd pin
+  turnToAngle(-90,500);
+  moveToPoint(15,12,1,2000,true,8);
+  lift.spin(fwd,12,volt);   
+  claw.spin(reverse,12,volt);
+  wait(100,msec);
   lift.stop();
 
   wait(0.5,sec);
@@ -916,7 +924,6 @@ void A_2pin(){
   wait(1,sec);
   driveTo(-10,1000);
 
-  
 
 
   stopChassis(coast);
@@ -1128,16 +1135,34 @@ void MSA_3pin(){
   //runs 2 pin auton
   A_2pin();
   //3 pin starts
+  lift.spin(reverse,12,volt); //inititaes lift when going to score 3rd pin
+  wait(350,msec);
+  lift.stop(hold); //hold lift at top
+
+
+  //moveToPoint(45,15,1,3000,false,8);
+  wait(250,msec);
+  
+  moveToPoint(35,5,1,1500,false,2);
+  claw.spin(fwd,12,volt);
+  wait(100,msec);
+  lift.spin(fwd,12,volt);
+  wait(315,msec);
+  lift.stop();
+  
+/*
   moveToPoint(36,5,1,2500,true);
   claw.spin(fwd,12,volt);
   wait(2000,msec);
   lift.spin(fwd,12,volt); //inititaes lift when going to score 3rd pin
-  wait(1000,msec);
+  wait(100,msec);
   lift.stop(hold); //hold lift at top
   moveToPoint(11,8,1,2500,true);  //moves to goal
   lift.spin(reverse,12,volt); //scores pin
-  wait(2000, msec);
+  wait(1000, msec);
   lift.stop(brake);
+*/
+
   stopChassis(coast);
 
 

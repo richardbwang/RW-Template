@@ -55,6 +55,7 @@ motor_group lift = motor_group(rightLift,leftLift);
 
 motor claw = motor(PORT12,ratio18_1,true);
 motor clawRollers = motor(PORT13,ratio18_1,false);
+distance clawDistance = distance(PORT13);
 
 
 

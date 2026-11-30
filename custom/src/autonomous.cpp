@@ -863,7 +863,7 @@ void A_2pin(){
   toggle_group.spin(fwd,12,volt);
   wait(700,msec);
   toggle_group.stop();
-  turnToAngle(0,500);
+ 
 
   //idk what the point of this is but it works
   driveTo(1.5,500);

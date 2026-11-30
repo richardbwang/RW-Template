@@ -201,33 +201,81 @@ void moveClawTo(const char* position){
   }
 }
 
-void clawControl(){
-  bool inClaw = false;
-  while(1){
-    if(controller_1.ButtonL1.pressing()){
-      clawOverride = false;
-      clawRollers.spin(fwd,12,volt);
-      claw.spin(fwd,12,volt);
-      if(clawRollers.power(watt)>4)inClaw=true;
+// void clawControl(){
+//   bool inClaw = false;
+//   while(1){
+//     if(controller_1.ButtonL1.pressing()){
+//       clawOverride = false;
+//       clawRollers.spin(fwd,12,volt);
+//       claw.spin(fwd,12,volt);
+//       if(clawRollers.power(watt)>4)inClaw=true;
 
-    }else if(controller_1.ButtonL2.pressing()){
-      clawOverride = true;
-      clawOverride = true;
-      inClaw=false;
-        claw.spin(fwd,-12,volt);
-      claw.setPosition(0,deg);
-    }else{
-      clawOverride = false;
-      clawRollers.stop(coast);
-      if(inClaw){
-        claw.spin(fwd,12,volt);
-      }else{
-        claw.stop(hold);
-      }
+//     }else if(controller_1.ButtonL2.pressing()){
+//       clawOverride = true;
+//       clawOverride = true;
+//       inClaw=false;
+//         claw.spin(fwd,-12,volt);
+//       claw.setPosition(0,deg);
+//     }else{
+//       clawOverride = false;
+//       clawRollers.stop(coast);
+//       if(inClaw){
+//         claw.spin(fwd,12,volt);
+//       }else{
+//         claw.stop(hold);
+//       }
+//     }
+//     wait(20, msec);
+//   }
+// }
+
+
+
+void clawControl(){
+  int clawDir = -1;
+  int scale = 1;
+  while(1){
+      if(controller_1.ButtonL1.pressing()){
+        clawDir = clawDir * -1;
+        if(clawDistance.objectDistance(mm)<50){
+          scale = 2;
+        }else{
+          scale = 1;
+        }
+
+        claw.spin(fwd,12 * clawDir / scale, volt);
+        while(controller_1.ButtonL1.pressing())wait(20,msec);
+      
     }
-    wait(20, msec);
   }
 }
+
+// void clawControl(){
+//   while(1){
+//     if(controller_1.ButtonL1.pressing()){
+//       clawOverride = false;
+//       clawRollers.spin(fwd,12,volt);
+//       claw.spin(fwd,12,volt);
+//       if(clawRollers.power(watt)>4)inClaw=true;
+
+//     }else if(controller_1.ButtonL2.pressing()){
+//       clawOverride = true;
+//       clawOverride = true;
+//       inClaw=false;
+//         claw.spin(fwd,-12,volt);
+//       claw.setPosition(0,deg);
+//     }else{
+//       clawOverride = false;
+//       clawRollers.stop(coast);
+//       if(inClaw){
+//         claw.spin(fwd,12,volt);
+//       }else{
+//         claw.stop(hold);
+//       }
+//     }
+//     wait(20, msec);
+//   }
+// }
 
 
 void clawControlPranoy(){
@@ -248,7 +296,7 @@ void clawControlPranoy(){
 
 void toggleControl(){
   while(1){
-    if(controller_1.ButtonA.pressing()){
+    if(controller_1.ButtonL2.pressing()){
       toggle_group.spin(fwd,12,volt);
     }
     else{

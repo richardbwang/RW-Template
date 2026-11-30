@@ -36,6 +36,7 @@ extern motor_group lift;
 
 extern motor claw;
 extern motor clawRollers;
+extern distance clawDistance;
 
 // USER-CONFIGURABLE PARAMETERS (CHANGE BEFORE USING THIS TEMPLATE)
 extern double distance_between_wheels;

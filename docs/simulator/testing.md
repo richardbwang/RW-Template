@@ -1,3 +1,7 @@
+---
+description: "Run RW-Template's computer-side tests for the VEX V5 odometry, path following and Monte Carlo Localization math."
+---
+
 # Testing on a Computer
 
 `tests/` has tests that run on a computer, not the robot:

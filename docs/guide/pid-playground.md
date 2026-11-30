@@ -1,5 +1,5 @@
 ---
-description: Drag kP, kI and kD and watch a simulated robot run RW's turnToAngle.
+description: "VEX PID tuning simulator: drag kP, kI and kD and watch a simulated V5 robot run RW-Template's turnToAngle autonomous turn."
 ---
 
 # PID Playground

@@ -1,4 +1,5 @@
 ---
+description: "Free, open-source VEX V5 robotics autonomous template for VEXcode and PROS: PID, odometry, path following, MCL, and a simulator to test autons without a robot."
 hide:
   - navigation
   - toc
@@ -7,11 +8,11 @@ hide:
 <div class="rwx-hero" markdown>
 <div class="rwx-hero__text" markdown>
 
-<p class="rwx-kicker">VEX V5 · Autonomous template</p>
+<h1 class="rwx-kicker">RW-Template: the VEX V5 robotics autonomous template</h1>
 
-<h1 class="rwx-title">Write an auton.<br>Watch it drive.<br><span class="rwx-glow">Then run it for real.</span></h1>
+<p class="rwx-title">Write an auton.<br>Watch it drive.<br><span class="rwx-glow">Then run it for real.</span></p>
 
-Odometry, PID, path following, MCL and a simulator, with or without tracking wheels, for VEXcode or PROS. Built by Richard Wang of team 1698V.
+A free, open-source autonomous template for VEX robotics teams: odometry, PID, path following, MCL and a simulator, with or without tracking wheels, for VEXcode or PROS. Built by Richard Wang of team 1698V.
 
 <div class="rwx-actions" markdown>
 
@@ -55,6 +56,16 @@ Odometry, PID, path following, MCL and a simulator, with or without tracking whe
 <div class="rwx-readout" aria-hidden="true"><span>x <b data-k="x">-46.0</b></span><span>y <b data-k="y">-52.3</b></span><span>θ <b data-k="h">0°</b></span></div>
 <button type="button" class="rwx-replay-btn" hidden>▶ Drive it again</button>
 </div>
+</div>
+
+## What is RW-Template?
+
+<div class="rwx-about" markdown>
+
+RW-Template is a free, open-source **autonomous template for VEX V5 robotics** teams. It gives your robot the code most teams spend a season writing: PID control for driving and turning, odometry that tracks where the robot is on the field (with or without tracking wheels), and motions like move to point, boomerang, motion profiles, and pure pursuit and RAMSETE path following. You write each autonomous routine in a few lines of C++.
+
+It works in **VEXcode** (in VS Code) and in **PROS**, on tank drives, X-drives, mecanum drives and H-drives. It can correct drift with distance sensors and Monte Carlo localization, and it comes with a simulator, so you can test an auton on your computer before you touch the field.
+
 </div>
 
 ## How it works
@@ -196,6 +207,60 @@ The template's [Path Example](guide/path-following.md) in the [simulator](simula
 </div>
 
 Also included: a universal PID class, an auton selector on the Brain and controller, driver curves, IMU scale correction, and a stall exit for stuck motions.
+
+## Questions teams ask
+
+<div class="rwx-faq" markdown>
+
+<div markdown>
+
+### What is an autonomous template for VEX?
+
+A ready-made VEX V5 project with the hard parts of autonomous already written: PID loops, odometry and motion functions. Instead of writing control code from scratch, you set your ports and measurements, tune a few constants, and write routines like `moveToPoint(24, 48, 1, 2000);`.
+
+</div>
+
+<div markdown>
+
+### Is RW-Template free?
+
+Yes. It's open source under the MIT license, so you can use it, change it and share it. [Download it here](https://github.com/richardbwang/RW-Template/releases).
+
+</div>
+
+<div markdown>
+
+### Does it work with PROS or only VEXcode?
+
+Both. Download the VEXcode project, or add it to a PROS project with two commands. See [Using PROS](getting-started/pros.md).
+
+</div>
+
+<div markdown>
+
+### Do I need tracking wheels?
+
+No. Odometry works with no tracking wheels, one, or two. Without them it uses the drive encoders and the inertial sensor (IMU).
+
+</div>
+
+<div markdown>
+
+### Can I test my auton without a robot?
+
+Yes. The [simulator](simulator/running.md) runs your real code on a simulated robot and field, and shows a replay of where it drove.
+
+</div>
+
+<div markdown>
+
+### How do I learn PID tuning?
+
+Start with the [PID Playground](guide/pid-playground.md): drag kP, kI and kD and watch a simulated robot turn. Then follow [Tuning Your Robot](guide/tuning.md).
+
+</div>
+
+</div>
 
 <div class="rwx-cta" markdown>
 

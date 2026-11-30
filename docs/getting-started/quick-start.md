@@ -1,3 +1,7 @@
+---
+description: "Get a VEX V5 robot running RW-Template's autonomous code fast: set ports and measurements, drive it, tune PID, and write your first auton."
+---
+
 # Quick Start
 
 New to RW-Template? Do these in order. You only edit files in the `custom/` folder.

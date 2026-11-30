@@ -1,3 +1,7 @@
+---
+description: "Tune PID and drive settings for your VEX V5 robot in RW-Template, from wheel measurements to feedforward, IMU scale and stall exits."
+---
+
 # Tuning Your Robot
 
 In `custom/src/robot-config.cpp`, find the section labeled **USER-CONFIGURABLE PARAMETERS** and set:

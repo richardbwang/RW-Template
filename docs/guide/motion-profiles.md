@@ -1,3 +1,7 @@
+---
+description: "Smooth VEX V5 autonomous drives and turns with RW-Template's trapezoidal motion profiles and feedforward drive model."
+---
+
 # Motion Profiles
 
 Profiled moves follow a trapezoidal speed profile: speed up, cruise, and slow down to stop on target.

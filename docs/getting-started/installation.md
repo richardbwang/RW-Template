@@ -1,3 +1,7 @@
+---
+description: "Download RW-Template, the free VEX V5 robotics autonomous template, set it up in VS Code with VEXcode, and update to new versions in one click."
+---
+
 # Installation and Updating
 
 These steps are for VEXcode. Using PROS? See [Using PROS](pros.md).

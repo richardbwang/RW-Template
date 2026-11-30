@@ -1,3 +1,7 @@
+---
+description: "Follow smooth paths in VEX V5 autonomous with RW-Template: waypoints or path.jerryio paths, pure pursuit and RAMSETE."
+---
+
 # Path Following
 
 RW builds smooth paths through waypoints (centripetal Catmull-Rom splines), or takes a path drawn in path.jerryio. It plans the speed along the path, slowing down for curves, and follows it with one of two controllers:

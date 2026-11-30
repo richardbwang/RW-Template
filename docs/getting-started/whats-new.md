@@ -1,3 +1,7 @@
+---
+description: "What's new in RW-Template, the VEX V5 robotics autonomous template: PROS support, holonomic drives, one-click updates, MCL, path following and more."
+---
+
 # What's New
 
 !!! note "These features are new"

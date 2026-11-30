@@ -130,13 +130,21 @@
 .rwx-hero a:not(.md-button) {
   color: #fca5a5;
 }
-.rwx-kicker {
+/* The page's real heading (what search engines read as the title) is this small red line; the
+   big "Write an auton" tagline under it is a styled paragraph */
+.rwx-kicker,
+.md-typeset h1.rwx-kicker {
   margin: 0 0 0.6rem !important;
+  font-family: var(--md-text-font-family), sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
+  line-height: 1.5;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #f87171;
+}
+.md-typeset h1.rwx-kicker .headerlink {
+  display: none;
 }
 .md-typeset .rwx-title {
   margin: 0 0 1rem;
@@ -425,6 +433,39 @@
   order: 2;
 }
 
+/* "What is RW-Template?": a readable column of plain text */
+.md-typeset .rwx-about {
+  max-width: 44rem;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+/* Questions teams ask: two columns of question cards with a red edge */
+.md-typeset .rwx-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 0.5rem;
+}
+.md-typeset .rwx-faq > div {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid #dc2626;
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: var(--md-code-bg-color);
+}
+.md-typeset .rwx-faq h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+.md-typeset .rwx-faq p {
+  margin: 0;
+}
+@media screen and (max-width: 44em) {
+  .md-typeset .rwx-faq {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Discord call to action at the bottom */
 .rwx-cta {
   margin: 2rem 0 1rem;
@@ -456,8 +497,15 @@
   .rwx-readout {
     margin-top: 0.2rem;
   }
-  .rwx-kicker {
+  .rwx-kicker,
+  .md-typeset h1.rwx-kicker {
     margin-bottom: 0.3rem !important;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+  .rwx-hero__text > p:not(.rwx-title) {
+    font-size: 0.76rem;
+    line-height: 1.5;
   }
   .md-typeset .rwx-title {
     margin-bottom: 0.6rem;

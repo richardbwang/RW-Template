@@ -1,3 +1,7 @@
+---
+description: "The people, teams and research RW-Template's VEX V5 autonomous code builds on: odometry, MCL, pure pursuit, RAMSETE and other VEX templates."
+---
+
 # Credits
 
 The newer features build on work others shared publicly:

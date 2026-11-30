@@ -1,3 +1,7 @@
+---
+description: "Use RW-Template with PROS: add the VEX V5 autonomous template to a new or existing PROS project, update it, and run the simulator."
+---
+
 # Using PROS
 
 RW-Template also comes as a PROS template, so you can add it to a new or existing PROS project. The motions, settings, odometry and auton selector are the same as in the VEXcode version. Only the device setup uses PROS's types. It needs PROS kernel 4.2.1 or newer.

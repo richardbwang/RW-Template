@@ -1,3 +1,7 @@
+---
+description: "How the RW-Template VEX V5 project is organized: your custom folder, the template code, the simulator, tests and the PROS version."
+---
+
 # Project Structure
 
 !!! warning

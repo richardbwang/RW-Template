@@ -1,3 +1,7 @@
+---
+description: "Test VEX V5 autonomous routines on your computer with RW-Template's simulator and watch an HTML replay on an Override field, no robot needed."
+---
+
 # Running the Simulator
 
 Run your autons on a computer and watch a replay, no robot needed. The simulator runs your real RW code with a simulated robot, sensors, and Override field, and writes a replay page showing where the robot really went next to where RW thought it was.

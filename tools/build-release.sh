@@ -16,7 +16,7 @@ export LC_ALL
 repo_only() {
   case $1 in
     pros/* | sim/pros/* | tools/build-pros-template.sh | tools/build-pros-depot.sh | tests/test-pros-template.sh | \
-    tests/test-drive-types.sh | docs/* | mkdocs.yml | .github/workflows/docs.yml | .github/workflows/release.yml | \
+    tests/test-drive-types.sh | docs/* | overrides/* | mkdocs.yml | .github/workflows/docs.yml | .github/workflows/release.yml | \
     .github/workflows/pros-depot.yml | \
     tools/build-release.sh | tests/test-update.sh | assets/logo.png | assets/social-preview.* | *.zip) return 0 ;;
   esac

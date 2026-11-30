@@ -1,3 +1,7 @@
+---
+description: "Write VEX V5 autonomous routines with RW-Template: drive, turn, swing, arcs, move to point, boomerang, paths, and which motion to use when."
+---
+
 # Autonomous Programming
 
 Write your autonomous routines in `custom/src/autonomous.cpp`, and declare each one in `custom/include/autonomous.h`.

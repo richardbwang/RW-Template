@@ -1,3 +1,7 @@
+---
+description: "Run VEX V5 autonomous motions in the background with RW-Template and time intakes and other mechanisms to the drive with wait helpers."
+---
+
 # Async Motions
 
 Start a motion in the background, then time mechanisms to it:

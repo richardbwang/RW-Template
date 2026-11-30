@@ -1,3 +1,7 @@
+---
+description: "How RW-Template fits the VEX V5 competition structure (pre-auton, autonomous, driver control) plus tips for reliable autonomous routines."
+---
+
 # Competition Setup
 
 The template follows the VEX Competition structure:

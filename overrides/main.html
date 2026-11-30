@@ -1,0 +1,62 @@
+{#- What search engines and link previews read: page titles, social cards and structured data.
+    Each page's description comes from its front matter (description:), or site_description. -#}
+{% extends "base.html" %}
+
+{% block htmltitle %}
+  {%- if page.meta and page.meta.seo_title -%}
+    <title>{{ page.meta.seo_title }}</title>
+  {%- elif page.is_homepage -%}
+    <title>{{ config.extra.home_title }}</title>
+  {%- else -%}
+    <title>{{ page.title | striptags }} - RW-Template VEX Autonomous Template</title>
+  {%- endif -%}
+{% endblock %}
+
+{% block extrahead %}
+  {%- set description = (page.meta.description if page.meta and page.meta.description else config.site_description) -%}
+  {%- set title = (config.extra.home_title if page.is_homepage else (page.title | striptags) ~ " - RW-Template") -%}
+  {%- set image = config.site_url ~ "assets/social-preview.png" -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RW-Template">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="{{ image }}">
+  <meta property="og:image:alt" content="The RW-Template logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ image }}">
+  <meta name="keywords" content="VEX V5, VEX robotics, autonomous template, VEXcode, PROS, PID, odometry, path following, pure pursuit, Monte Carlo localization, V5RC">
+  {%- if config.extra.google_site_verification %}
+  <meta name="google-site-verification" content="{{ config.extra.google_site_verification }}">
+  {%- endif %}
+  {%- if page.is_homepage %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "RW-Template",
+        "alternateName": ["RW Template", "RW-Template VEX"],
+        "url": "{{ config.site_url }}"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "RW-Template",
+        "description": "{{ description }}",
+        "url": "{{ config.site_url }}",
+        "codeRepository": "{{ config.repo_url }}",
+        "programmingLanguage": "C++",
+        "runtimePlatform": ["VEX V5", "VEXcode", "PROS"],
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "keywords": "VEX V5 robotics, autonomous template, PID, odometry, path following, Monte Carlo localization, VEXcode, PROS",
+        "author": {"@type": "Person", "name": "Richard Wang", "affiliation": "VEX team 1698V"}
+      }
+    ]
+  }
+  </script>
+  {%- endif %}
+{% endblock %}

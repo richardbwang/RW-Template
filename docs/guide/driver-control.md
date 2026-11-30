@@ -1,3 +1,7 @@
+---
+description: "Set up VEX V5 driver control in RW-Template: tank, arcade, split arcade and holonomic drive with an exponential curve and deadband."
+---
+
 # Driver Control
 
 Edit the `runDriver()` function in `custom/src/user.cpp`.

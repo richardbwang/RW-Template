@@ -1,3 +1,7 @@
+---
+description: "Calibrate RW-Template's VEX V5 simulator from a 15-second run on your robot so simulated autonomous routines drive like the real thing."
+---
+
 # Calibrating to Your Robot
 
 By default the simulator uses a typical drive for your motors and wheels. Calibrating makes it speed up, turn, slip, and stop like your robot. It's optional.

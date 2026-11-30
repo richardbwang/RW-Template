@@ -4,7 +4,7 @@
 #   mkdocs serve
 site_name: RW-Template
 site_url: https://richardbwang.github.io/RW-Template/
-site_description: A VEX V5 autonomous template with odometry, path following, MCL and a simulator.
+site_description: RW-Template is a free VEX V5 robotics autonomous template for VEXcode and PROS, with PID, odometry, path following, Monte Carlo localization and a simulator to test autons without a robot.
 repo_url: https://github.com/richardbwang/RW-Template
 repo_name: richardbwang/RW-Template
 edit_uri: edit/main/docs/
@@ -17,6 +17,8 @@ exclude_docs: |
 
 theme:
   name: material
+  # Search engine and link preview tags (titles, descriptions, social cards, structured data)
+  custom_dir: overrides
   logo: assets/logo.svg
   favicon: assets/logo.svg
   # Body text and code. Headings use Space Grotesk, loaded in stylesheets/extra.css
@@ -60,6 +62,10 @@ extra_javascript:
   - javascripts/pid-playground.js
 
 extra:
+  # The home page's title in Google and browser tabs
+  home_title: "RW-Template: VEX V5 Robotics Autonomous Template for VEXcode and PROS"
+  # From Google Search Console (HTML tag method): paste the content="..." value here
+  google_site_verification: ""
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/richardbwang/RW-Template

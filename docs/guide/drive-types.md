@@ -1,3 +1,7 @@
+---
+description: "Use RW-Template's VEX V5 autonomous motions on tank drives, X-drives, mecanum drives and H-drives, including strafing and field-centric control."
+---
+
 # Drive Types
 
 RW-Template is set up for a tank drive (any number of wheels, omni or traction). It also runs X-drives, mecanum drives and H-drives. X-drives and mecanum drives are *holonomic*: they can move in any direction without turning, including straight sideways, which is called *strafing*. An H-drive is a tank drive with an extra sideways wheel, so it can strafe too.

@@ -1,3 +1,7 @@
+---
+description: "Keep VEX V5 odometry accurate with RW-Template's distance sensor resets and Monte Carlo Localization (MCL) particle filter."
+---
+
 # Localization: Distance Resets and MCL
 
 Odometry drifts over an auton. RW can correct it with distance sensors in two ways. Both need the sensors set up as in [Robot Configuration](configuration.md#distance-sensors), and field-centered positions from `setPose()`.

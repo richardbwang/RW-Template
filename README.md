@@ -5,8 +5,8 @@
 <h1 align="center">RW-Template</h1>
 
 <p align="center">
-  <b>A VEX V5 autonomous template</b> with odometry, path following, MCL and a simulator.<br>
-  Works with or without tracking wheels.
+  <b>A free, open-source VEX V5 robotics autonomous template</b> for VEXcode and PROS,<br>
+  with PID, odometry, path following, MCL and a simulator. Works with or without tracking wheels.
 </p>
 
 <p align="center">
@@ -26,6 +26,8 @@
   <a href="https://richardbwang.github.io/RW-Template/simulator/replays/"><img src="assets/sim-replay.png" width="760" alt="A simulator replay: the robot follows an S-curve path and backs along it, ending 0.38 inches from where RW thinks it is"></a>
   <br><sub>The Path Example auton in the simulator. <a href="https://richardbwang.github.io/RW-Template/simulator/replays/">Watch it play</a>.</sub>
 </p>
+
+RW-Template gives VEX V5 robotics teams the autonomous code most teams spend a season writing: PID control for driving and turning, odometry that tracks the robot on the field, and motions from move-to-point and boomerang to motion profiles and pure pursuit and RAMSETE path following. It runs in VEXcode and PROS, on tank, X-drive, mecanum and H-drive robots, and its simulator lets you test autons without a robot.
 
 ## 🚀 Features
 

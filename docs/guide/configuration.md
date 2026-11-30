@@ -1,3 +1,7 @@
+---
+description: "Configure RW-Template for your VEX V5 robot: motor and sensor ports, drive motor groups, tracking wheels and distance sensors."
+---
+
 # Robot Configuration
 
 Edit `custom/src/robot-config.cpp` and `custom/include/robot-config.h` to match your robot's hardware.

@@ -1,3 +1,7 @@
+---
+description: "Watch RW-Template's example VEX V5 autonomous routines run in the simulator: path following, motion profiles, async motions and odometry."
+---
+
 # Replay Gallery
 
 The template's example autons, run in the [simulator](running.md) from the current code each time the docs are published. Press **Play** on any of them, or open one full screen.

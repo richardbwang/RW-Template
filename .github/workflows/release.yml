@@ -107,9 +107,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      # pros-cli still needs pkg_resources, which newer setuptools don't have
+      # pros-cli still needs pkg_resources, which newer setuptools don't have,
+      # and sentry_sdk.configure_scope, which sentry-sdk 2 removed
       - name: Install the PROS CLI
-        run: pip install "pros-cli==3.5.6" "setuptools<81"
+        run: pip install "pros-cli==3.5.6" "setuptools<81" "sentry-sdk<2"
 
       - uses: actions/cache@v4
         with:

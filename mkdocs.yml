@@ -65,7 +65,7 @@ extra:
   # The home page's title in Google and browser tabs
   home_title: "RW-Template: VEX V5 Robotics Autonomous Template for VEXcode and PROS"
   # From Google Search Console (HTML tag method): paste the content="..." value here
-  google_site_verification: ""
+  google_site_verification: "-4sP5RIm0--aB88wNr3vkFou2_zwIxi_4p7dv-ZxaWE"
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/richardbwang/RW-Template

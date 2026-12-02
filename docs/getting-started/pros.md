@@ -31,7 +31,7 @@ pros c apply RW-Template
 
 The first command tells PROS where to find RW-Template, and you only need it once per computer. The second adds RW to your project:
 
-- `include/rw/` and `firmware/RW-Template.a`: RW itself
+- `include/rw/` and `firmware/RW-Template.a`: RW itself, already compiled (see [Changing RW's own code](#changing-rws-own-code))
 - `src/rw-config.cpp`: your devices and settings
 - `src/rw-autons.cpp`: your autonomous routines
 - `src/rw-user.cpp`: your pre-autonomous, autonomous and driver code
@@ -98,6 +98,15 @@ pros c apply RW-Template
 ```
 
 PROS replaces RW's own files (`sim/` too, apart from your replays and robot profile) and leaves `src/rw-config.cpp`, `src/rw-autons.cpp`, `src/rw-user.cpp` and `include/rw-config.h` alone. New settings have defaults, so your files keep building.
+
+## Changing RW's own code
+
+On PROS, RW comes already compiled, the way LemLib does. Its code is in `firmware/RW-Template.a`, and `include/rw/` only has its headers. So in a PROS project, you change your devices, settings, autons and driver code in your own files (`src/rw-config.cpp`, `src/rw-autons.cpp`, `src/rw-user.cpp` and `include/rw-config.h`), but not RW's own code:
+
+- Leave the headers in `include/rw/` as they are. RW is already compiled, so editing them doesn't change what RW does, and `pros c apply` replaces them when you update.
+- Leave `sim/rw/` as it is too. It's a copy of RW's code that only the [simulator](#simulator) uses, so editing it would make the simulator stop matching your robot.
+
+To change how RW itself works, use the [VEXcode version](installation.md), which comes with all of RW's code. When you update, its [updater](installation.md#update-from-an-older-version) saves your copy of any RW file you changed in `rw-backup/`. Or build your own PROS template from the [repository](https://github.com/richardbwang/RW-Template): change RW's code in its `src/` and `include/` folders, then run `tools/build-pros-template.sh`.
 
 ## Differences from VEXcode
 

@@ -65,6 +65,6 @@ These aren't part of the robot build.
 
 ## The PROS version
 
-In a PROS project, your files are `src/rw-config.cpp`, `src/rw-autons.cpp`, `src/rw-user.cpp` and `include/rw-config.h`, which do the job of the `custom/` folder. RW's own files are `include/rw/`, `firmware/RW-Template.a`, `firmware/rw-template.mk` and `sim/` (with `sim/pros/` in place of `sim/vex/`), and `pros c apply RW-Template` replaces them when you update. See [Using PROS](../getting-started/pros.md).
+In a PROS project, your files are `src/rw-config.cpp`, `src/rw-autons.cpp`, `src/rw-user.cpp` and `include/rw-config.h`, which do the job of the `custom/` folder. RW's own files are `include/rw/`, `firmware/RW-Template.a`, `firmware/rw-template.mk` and `sim/` (with `sim/pros/` in place of `sim/vex/`), and `pros c apply RW-Template` replaces them when you update. RW's code comes already compiled in `firmware/RW-Template.a`, so to change it, see [Changing RW's own code](../getting-started/pros.md#changing-rws-own-code). For the rest, see [Using PROS](../getting-started/pros.md).
 
 The [RW-Template repository](https://github.com/richardbwang/RW-Template) builds that template from its `pros/` folder, with the same `src/` and `include/` code as the VEXcode version plus `pros/rw/hardware.cpp`, the PROS version of `hardware.h`.

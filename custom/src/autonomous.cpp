@@ -364,565 +364,103 @@ void brainD(){
   }
 }
 
-// // ============================================================================
-// // Single Pin
-// // ============================================================================
-
-
-
-
-//    claw.spin(fwd,12,volt);
-//   x_pos = 0;
-//   y_pos = 0;
-//   std::cout << "Running... \n";
-
-//   wristPosition.setPosition(-290,deg);
-//   release();
-//   moveWristTo(15);
-//   wrist.stop(hold);
-//   lift.spin(reverse,12,volt);
-
-//   driveTo(-6,400,true,8);
-//   wait(.5,sec);
-//   driveTo(8,400,false,4);
-//   driveTo(-6,400,true,8);
-//   wait(.5,sec);
-//   driveTo(8,400,true,4);
-//   stopChassis(coast);
-  
-//   moveToPoint(18,-16,-1,1000,true);
-//   left_chassis.spin(fwd,-6,volt);
-//   right_chassis.spin(fwd,-6,volt);
-//   wait(500,msec);
-//   stopChassis(coast);
-//   claw.spin(fwd,-12,volt);
-
-//   wait(1,sec);
-//   liftPlusHeight(4); 
-
-  
-//   lift.stop();
-//   driveTo(10,500,true);
-//   turnToAngle(75,500);
-
-//     postAutoReset();
-//     moveWristTo(-85);
-//     liftToAngle(5);
-  
-// }
-
-// void A_1pin(){
-
-
-//    claw.spin(fwd,12,volt);
-//   x_pos = 0;
-//   y_pos = 0;
-//   std::cout << "Running... \n";
-//   wristPosition.setPosition(-290,deg);
-//   release();
-
-//   moveWristTo(15);
-//   wrist.stop(hold);
-//   lift.spin(reverse,12,volt);
-//   driveTo(-4,400,false,8);
-//   driveTo(6,400,false,8);
-//   driveTo(-4,400,false,8);
-//   driveTo(6,400,true,8);
-//   stopChassis(coast);
-  
-//   moveToPoint(-18,-16,-1,1000,true);
-//   left_chassis.spin(fwd,-6,volt);
-//   right_chassis.spin(fwd,-6,volt);
-//   wait(500,msec);
-//   stopChassis(coast);
-//    claw.spin(fwd,-12,volt);
-//   wait(1,sec);
-//   lift.stop();
-//   driveTo(10,500,true);
-//   turnToAngle(75,500);
-//   postAutoReset();
-//   moveWristTo(-85);
-//   liftToAngle(5);
-  
-// }
-
-// // =============================================================================
-// // General
-// // =============================================================================
-
-// void runIntake(){
-//   claw.spin(fwd,12,volt);
-//   intake.spin(fwd,12,volt);
-// }
-
-// void stopIntake(){
-//   claw.stop(coast);
-//   intake.stop(coast);
-
-// }
-
-// void score(){
-//   claw.spin(reverse,12,volt);
-//         lift.spin(fwd,12,volt);
-
-//         wait(250,msec);
-        
-//         lift.stop(hold);
-
-
-//         moveWristTo(136/4);
-
-        
-//         claw.stop();
-
-// }
-
-
-
-// double qual1_lift_step = 0;
-// double qual1_wrist_step = 0;
-
-// void qual1(){
-//   lift.setStopping(hold);
-//   thread lift_control(qual1_lift);
-//   thread wrist_control(qual1_wrist);
-//   std::cout << "go";
- 
-//   wristPosition.setPosition(-290,deg);
-//   x_pos = 0;
-//   y_pos = 0;
-
-//   //toggle_groups
-//   release();
-//   driveTo(3,200,false,12);
-//   driveTo(-6,600,false,12);
-//   driveTo(4,600,false,12);
-//   driveTo(-5,600,true,12);
-
-//   //cup then goal
-  
-//   runIntake();
-//   qual1_lift_step=1;
-//   moveToPoint(0,25.5,1,1500,true,6);
-
-//   wait(250,msec);
-//   driveTo(12,500,true,6);
-  
-//   wait(1.5,sec);
-
-
-
-//   qual1_lift_step=2;
-//   qual1_wrist_step=1;
-
-//   moveToPoint(24,16,-1,1500,8);
-//   lift.spin(reverse,12,volt);
-//   wait(250,msec);
-//   lift.stop();
-//   score();
-//   liftPlusHeight(8);
-
-//   //pin then alliance
-
-
-  
-  
-
-
-
-
-//   //moveToPoint(19,33,1,1000);
-//   turnToAngle(15,300);
-//   qual1_lift_step=3;
-//   qual1_wrist_step=2;
-//   wait(0.5,sec);
-//   driveTo(18,500,true,6);
-//   wait(0.5,sec);
-
-  
-//       qual1_wrist_step = 3;
-
-//   moveToPoint(0,17,-1,2000,false,10);
-
-//   moveToPoint(-12,15,-1,2000,true,4);
-//   wait(.5,sec);
-//   claw.spin(reverse,12,volt);
-
-
-//   wait(.5,sec);
-
-//   qual1_wrist_step = 4;
-//   claw.spin(fwd,12,volt);
-
-//   postAutoReset();
-
-//   //1st pc
-  
-//   // moveToPoint(-3,7,1,1000,false);
-//   // turnToAngle(180,500,true);
-//   // boomerang(-18,27,-1,-45,.3,2500);
-
-//   // qual1_lift_step = 4;
-//   //   qual1_wrist_step = 5;
-
-//   // wait(.5,sec);
-
-//   //alliance
-
-//   //moveToPoint(-22,17,-1,1000);
-
-//   // wait(.5,sec);
-
-//   // driveTo(-5,500,false);
-//   // turnToAngle(45,500,false);
-//   // moveToPoint(-20,24,-1,750);
-
-//   /*
-
-//   //2nd pc
-
-//   moveToPoint(-30,18,1,1000,false);
-//   moveToPoint(-36,14,-1,1000);
-
-//   wait(.5,sec);
-
-//   //alliance 2
-
-//   turnToAngle(-180,750);
-//   moveToPoint(-36,36,-1,1000);
-
-//   */
-  
-//   stopChassis(coast);
-// }
-
-// void qual1_lift(){
-//   while(qual1_lift_step==0) wait(10,msec);
-//     liftTo(0,12,12);
-//   while(qual1_lift_step==1) wait(10,msec);
-  
-//   liftTo(true,true,true,0,"neutral",12,0,5);
-//   while(qual1_lift_step==2) wait(10,msec);
-//   wait(0.5,sec);
-//   liftTo(.5,12,12);
-    
-//   while(qual1_lift_step==3) wait(10,msec);
-
-//   while(qual1_lift_step==4) wait(10,msec);
-
-//   while(qual1_lift_step==5) wait(10,msec);
-// }
-
-// void qual1_wrist(){
-//   while(qual1_wrist_step==0) wait(10,msec);
-//   wait(250,msec);
-//   moveWristTo(15);
-//   while(qual1_wrist_step==1) wait(10,msec);
-
-//   moveWristTo(-85);
-//   while(qual1_wrist_step==2) wait(10,msec);
-//   wait(850,msec);
-//   moveWristTo(15);
-//   while(qual1_wrist_step==3) wait(10,msec);
-//   moveWristTo(60);
-//   while(qual1_wrist_step==4) wait(10,msec);
-//   moveWristTo(-25);
-//   while(qual1_wrist_step==5) wait(10,msec);
-
-
-// }
-
-// // void skills_Q1_Matchloading(){
-// //   //toggle_group
-// //   moveToPoint(0,8,1,3000,true,10);
-// //   moveToPoint(0,0,-1,3000,true,10);
-// //   boomerang(22,23,1,90,.3,3000);
-// //   //add score preload
-// //   moveToPoint(18,23,-1,3000,true,10);
-  
-// //   turnToPoint(22,46,1,3000);   
-// //   moveToPoint(22,46,1,3000,true,10);
-// //   //add collect lava lamp
-// //   turnToPoint(22,23,1,3000);
-// //   moveToPoint(22,23,1,3000,true,10);
-// //   //add score lava lamp
-// //   turnToPoint(22,26,-1,3000);
-// //   moveToPoint(22,26,-1,3000,true,10);
-// //   turnToPoint(48,23,1,3000);
-// //   moveToPoint(48,23,1,3000,true,10);
-// //   for(int i=0;i<3;i++){
-// //     moveToPoint(60,23,-1,3000,true,10);
-// //     turnToPoint(60,0,1,3000);
-// //     moveToPoint(60,0,1,3000,true,10);
-// //     //add matchload
-// //     wait(2,sec);
-// //     //funnel
-// //     moveToPoint(60,0,-1,3000,true,10);
-// //     turnToPoint(22,23,1,3000);
-// //     moveToPoint(22,23,1,3000,true,10);
-// //     //score funnel
-// //   }
-// //     moveToPoint(48,23,-1,3000,true,10);      //going backwards after scoring 3x and at the goal to go to other side
-// //     turnToPoint(22,46,1,3000); //placeholder for 1st lava lamp
-// //     moveToPoint(22,46,1,3000,true,10);
-// //     turnToPoint(-22,46,1,3000); 
-// //     moveToPoint(-22,46,1,3000,true,10);
-// //     //collect petal
-// //     turnToPoint(-22,23,1,3000);
-// //     moveToPoint(-22,23,1,3000,true,10);
-// //     //score petal
-
-// //     //back up collect petal
-// //     moveToPoint(-18,30,-1,3000,true,10);
-// //     turnToPoint(-46,23,1,3000,true,10);
-// //     moveToPoint(-46,23,1,3000,true,10);
-// //      //score
-// //     turnToPoint(-22,23,1,3000,true,10);
-// //     moveToPoint(-22,23,1,3000,true,10); //run thr point
-// //     turnToPoint(-60,23,-1,3000,true,10); 
-// //     moveToPoint(-60,23,-1,3000,true,10);
-// //     turnToPoint(-60,0,1,3000,true,10);
-// //     moveToPoint(-60,0,1,3000,true,10);
-// //     //matchload
-// //     for(int i=0;i<4;i++){
-// //     moveToPoint(-60,23,-1,3000,true,10);
-// //     turnToPoint(-60,23,1,3000,true,10);
-// //     moveToPoint(-60,23,1,3000,true,10); //score matchload
-// //     turnToPoint(-60,23,-1,3000,true,10); // run thr point(s)
-// //     moveToPoint(-60,23,-1,3000,true,10);
-// //     turnToPoint(-60,0,1,3000,true,10);
-// //     moveToPoint(-60,0,1,3000,true,10);
-// //     //add matchload
-// //     wait(2,sec);
-// //     }
-// //     //park in midfield
-// //     moveToPoint(0,67,1,3000,true,10); // 36 could be possible y value for midfield - mason
-// // }
-
-
-
-// //void bottom
-
-// // //each sqr = about 24
-// // //scores two pins in each quadrant for two quadrants
-// // void randomAhAuton(){
-// // moveToPoint(0,48, 1, 3000,true, 100);
-// // //action
-// // turnToPoint(-24,24,1, 3000,true, 100);
-// // moveToPoint(-24,24,1,3000,100);
-// // //pin
-// // turnToPoint(-24,48, 1, 3000,true, 100);
-// // moveToPoint(-24,48,1, 3000, 200);
-// // //score
-// // turnToPoint(24,24, 1, 3000, true, 100);
-// // moveToPoint(24,24,1, 3000, true, 100);        
-// // //action
-// // turnToPoint(24,48, 1,3000, true, 100);
-// // moveToPoint(24,48, 1,3000,true,100);
-// // turnToPoint(36, 45,1 , 3000,true, 100);
-// // moveToPoint(36,45,1 ,3000,true,100);
-// // turnToPoint(24,24,1, 3000,true,100);
-// // moveToPoint(24,24,1, 3000,true,100);
-// // //action
-// // turnToPoint(22,22,1, 3000,true,100);
-// // moveToPoint(22,22,1, 3000,true,100);
-// // turnToPoint(48,22,1, 3000,true,100);
-// // moveToPoint(28,22,1, 3000,true,100);
-// // //action
-// // turnToPoint(48,48,1,3000,true, 100);
-// // moveToPoint(48,48,1,3000,true, 100);
-// // //action
-
-
-// // //end of autonomous run //
-// // }
-
-
-// void skills(){
-
-//   double universal_speed_cap = 8.0;
-
-//   lift.setStopping(hold);
-//   thread lift_control(qual1_lift);
-//   thread wrist_control(qual1_wrist);
-//   std::cout << "go";
- 
-//   wristPosition.setPosition(-290,deg);
-//   x_pos = 0;
-//   y_pos = 0;
-
-
-//   moveWristTo(15);
-//   wrist.stop(hold);
-//   lift.spin(reverse,12,volt);
-//   driveTo(-3,400,false,8);
-//   driveTo(5,400,false,8);
-//   driveTo(-4,400,false,8);
-//   driveTo(6,400,true,8);
-//   stopChassis(coast);
-  
-//   moveToPoint(-18,-16,-1,1000,true);
-//   left_chassis.spin(fwd,-6,volt);
-//   right_chassis.spin(fwd,-6,volt);
-//   wait(500,msec);
-//   stopChassis(coast);
-//    claw.spin(fwd,-12,volt);
-//   wait(1,sec);
-//   lift.stop();
-//   driveTo(10,500,true);
-//   turnToAngle(30,500);
-
-
-//   moveToPoint(-26,-33,-1,1000,false,universal_speed_cap);
-
-//   turnToAngle(-20,500,true,universal_speed_cap);
-
-//   moveToPoint(-57,-17,1,1000,true,universal_speed_cap);
-
-//   turnToAngle(0,500,true,universal_speed_cap);
-
-//   driveTo(10,1000,true);
-
-//   intake.spin(fwd,12,volt);
-//   claw.spin(fwd,12,volt);
-
-//   wait(3,sec);
-
-//     driveTo(-10,1000,true);
-
-//   moveToPoint(-50,22,-1,1000,false,universal_speed_cap);
-//   moveToPoint(-37,22,-1,1000,false,universal_speed_cap);
-
-//   wait(3,sec);
-
-//   moveToPoint(-50,22,1,1000,false,universal_speed_cap);
-//   moveToPoint(-57,-17,1,1000,true,universal_speed_cap);
-
-//   turnToAngle(0,500,true,universal_speed_cap);
-
-//   driveTo(10,1000,true);
-
-//   intake.spin(fwd,12,volt);
-//   claw.spin(fwd,12,volt);
-
-//   wait(3,sec);
-  
-
-//   stopChassis(coast);
-// }
-
 // =============================================================================
 // WPI
 // =============================================================================
 //Blue Auto
 
-int step_BA_2pin = 0;
+int step_3pin = 0;
 
-void lc_2pin(){
-  while(step_BA_2pin==0) wait(10,msec);
+void lc_3pin(){
+  while(step_3pin==0) wait(10,msec);
     lift.spin(fwd,12,volt);
-    wait(750,msec);
+    wait(200,msec);
     lift.stop(hold);
-  while(step_BA_2pin==1) wait(10,msec);
-    lift.spin(reverse,3,volt);
-    wait(500,msec);
+  while(step_3pin==1) wait(10,msec);
+    lift.spin(reverse,8,volt);
+    wait(350,msec);
     lift.stop(hold);
-  while(step_BA_2pin==2) wait(10,msec);
+  while(step_3pin==2) wait(10,msec);
     lift.spin(reverse,12,volt);
     wait(500,msec);
     lift.stop();
-  while(step_BA_2pin==3) wait(10,msec);
+  while(step_3pin==3) wait(10,msec);
     lift.spin(fwd,12,volt);
-    wait(750,msec);
+    wait(450,msec);
     lift.stop();
-  while(step_BA_2pin==4) wait(10,msec);
-    lift.spin(fwd,-3,volt);
+  while(step_3pin==4) wait(10,msec);
+    lift.spin(fwd,-8,volt);
     wait(500,msec);
     lift.stop();
-  while(step_BA_2pin==5) wait(10,msec);
+  while(step_3pin==5) wait(10,msec);
     lift.spin(reverse,12,volt);
     wait(500,msec);
     lift.stop();
-  while(step_BA_2pin==6) wait(10,msec);
+  while(step_3pin==6) wait(10,msec);
     lift.spin(fwd,12,volt);
-    wait(950,msec);
+    wait(750,msec);
     lift.stop();
-  while(step_BA_2pin==7) wait(10,msec);
-    lift.spin(fwd,-3,volt);
+  while(step_3pin==7) wait(10,msec);
+    lift.spin(fwd,-8,volt);
     wait(500,msec);
     lift.stop();
 
 }
 
+
 void A_2pin(){
+  thread a(lc_3pin);
   
   x_pos = 0;
-  y_pos = 1;
+  y_pos = 1.5;
 
-  turnToAngle(-30,500);
+
   toggle_group.spin(fwd,12,volt);
-  wait(700,msec);
+  wait(800,msec);
   toggle_group.stop();
  
 
-  //idk what the point of this is but it works
-  driveTo(1.5,500);
-  //toggling ends and pathing begins
-
 
   //score preload
-  lift.spin(fwd,12,volt);
-  wait(150,msec);
-  lift.stop(hold);
+  step_3pin++; //1
 
-  moveToPoint(16,13,1,2500,true,8);
-
-  lift.spin(reverse,12,volt);
-  wait(250,msec);
-  lift.stop(hold);
+  moveToPoint(16,14.5,1,2500,true,8);
+  step_3pin++; //2
 
   wait(500,msec);
 
   claw.spin(reverse,12,volt);
-  wait(1,sec);
+  wait(500,msec);
 
   //back up
-  driveTo(-14,500);
+  driveTo(-10,500);
+  step_3pin++; //3
   
-  lift.spin(fwd,12,volt);
-  wait(50,msec);
-  lift.stop();
+
   wait(250,msec);
 
   //go to 2nd pin
   claw.spin(reverse,12,volt);
   wait(250,msec);
 
-  moveToPoint(10,28,1,3000,false,8);
+  moveToPoint(6,28,1,3000,false,12);
   wait(250,msec);
-  moveToPoint(20,38,1,1500,false,2);
+  moveToPoint(9,38,1,1500,false,6);
   claw.spin(fwd,12,volt);
   wait(100,msec);
-  lift.spin(fwd,12,volt);
-  wait(315,msec);
-  lift.stop();
+  step_3pin++; //4
   
   wait(0.5,sec);
-  lift.stop();
 
   //score 2nd pin
-  turnToAngle(-90,500);
-  moveToPoint(15,12,1,2000,true,8);
-  lift.spin(fwd,12,volt);   
-  claw.spin(reverse,12,volt);
-  wait(100,msec);
-  lift.stop();
-
-  wait(0.5,sec);
+  turnToAngle(180,500);
+  moveToPoint(15,12,1,2000,true,10);
+  step_3pin++; //5
+    wait(500,msec);
   claw.spin(reverse,12,volt);
 
-  wait(1,sec);
-  driveTo(-10,1000);
+
+
 
 
 
@@ -931,8 +469,37 @@ void A_2pin(){
   
 }
 
+
+//auto calls the working two pin and then proceeds to score a third -- different variants will be made for different 3rd pin options
+void A_3pin(){
+  //sets heading to 90
+  inertial_sensor.setRotation(90, degrees);
+  wait(50, msec);
+  //runs 2 pin auton
+  A_2pin();
+  //3 pin starts
+  
+  driveTo(-10,500,false);
+  step_3pin++; //6
+  moveToPoint(38,20,1,1500,false);
+  // moveToPoint(43,16,1,1000,true,4);
+  claw.spin(fwd,12,volt);
+  wait(500,msec);
+    step_3pin++; //7
+  turnToAngle(-90,500);
+  moveToPoint(18,17.5,1,1500,true,8);
+    step_3pin++; //8
+    wait(500,msec);
+    claw.spin(fwd,-12,volt);
+  
+
+  stopChassis(coast);
+
+
+}
+
 void NA_1pin(){
-  thread a(lc_2pin);
+  thread a(lc_3pin);
   x_pos = 0;
   y_pos = 0;
  // driveTo(1,500);
@@ -941,10 +508,10 @@ void NA_1pin(){
   wait(700,msec);
   toggle_group.stop();
   
-  step_BA_2pin++; //1
+  step_3pin++; //1
 
   moveToPoint(-19.25,8.5,1,2500,true,10);
-  step_BA_2pin++; //2
+  step_3pin++; //2
   
   wait(500,msec);
 
@@ -962,7 +529,7 @@ void NA_1pin(){
 
 
 void NA_2pin(){
-  thread a(lc_2pin);
+  thread a(lc_3pin);
   x_pos = 0;
   y_pos = 0;
  // driveTo(1,500);
@@ -971,10 +538,10 @@ void NA_2pin(){
   wait(700,msec);
   toggle_group.stop();
   
-  step_BA_2pin++; //1
+  step_3pin++; //1
 
   moveToPoint(-19.25,8.5,1,2500,true,10);
-  step_BA_2pin++; //2
+  step_3pin++; //2
   
   wait(500,msec);
 
@@ -984,7 +551,7 @@ void NA_2pin(){
 
   driveTo(-10,500);
 
-  step_BA_2pin++; //3
+  step_3pin++; //3
 
 
   moveToPoint(-6,15,1,1000,false);
@@ -993,15 +560,14 @@ void NA_2pin(){
 
   wait(0.5,sec);
 
-    step_BA_2pin++; //4
+    step_3pin++; //4
   turnToAngle(180,500);
   moveToPoint(-19,7,1,2000,true,6);
-  step_BA_2pin++; //5
+  step_3pin++; //5
 
   wait(0.5,sec);
   claw.spin(reverse,12,volt);
-  wait(1,sec);
-  driveTo(-8,1000);
+
 
 
   stopChassis(coast);
@@ -1010,165 +576,126 @@ void NA_2pin(){
 }
 
 // goal = (-11.25,25.96,-40)
-//
-void A_3pin(){
-  thread a(lc_2pin); 
-  x_pos = 0;
-  y_pos = 0;
+// //
 
-inertial_sensor.setRotation(90, degrees); // Robot's starting direction is right
+// void A_3pin(){
+//   thread a(lc_3pin); 
+//   x_pos = 0;
+//   y_pos = 0;
 
-  driveTo(1.5,500);
+// inertial_sensor.setRotation(90, degrees); // Robot's starting direction is right
+
+//   driveTo(1.5,500);
   
-  toggle_group.spin(fwd,12,volt); 
-  wait(700,msec);
-  toggle_group.stop();
+//   toggle_group.spin(fwd,12,volt); 
+//   wait(700,msec);
+//   toggle_group.stop();
   
-  step_BA_2pin++; //1
+//   step_3pin++; //1
 
 
-  lift.spin(fwd,12,volt);
-  wait(2000,msec);
-  lift.stop(hold);
+//   lift.spin(fwd,12,volt);
+//   wait(2000,msec);
+//   lift.stop(hold);
 
-  moveToPoint(18.5,7.5,1,2500,true,10);
-  step_BA_2pin++; //2
+//   moveToPoint(18.5,7.5,1,2500,true,10);
+//   step_3pin++; //2
   
-  wait(500,msec);
+//   wait(500,msec);
 
-  claw.spin(reverse,12,volt);
+//   claw.spin(reverse,12,volt);
 
-  wait(0.5,sec);
+//   wait(0.5,sec);
 
-  driveTo(-10,500);
+//   driveTo(-10,500);
 
-  step_BA_2pin++; //3
+//   step_3pin++; //3
 
 
-  moveToPoint(6,15,1,1000,false);
-  moveToPoint(17,29,1,1500,true,6);
-  claw.spin(fwd,12,volt);
+//   moveToPoint(6,15,1,1000,false);
+//   moveToPoint(17,29,1,1500,true,6);
+//   claw.spin(fwd,12,volt);
 
-  wait(0.5,sec);
+//   wait(0.5,sec);
 
-    step_BA_2pin++; //4
-  turnToAngle(180,500);
-  moveToPoint(18,8,1,1500,true,6);
-  step_BA_2pin++; //5
+//     step_3pin++; //4
+//   turnToAngle(180,500);
+//   moveToPoint(18,8,1,1500,true,6);
+//   step_3pin++; //5
 
-  wait(0.5,sec);
-  claw.spin(reverse,12,volt);
+//   wait(0.5,sec);
+//   claw.spin(reverse,12,volt);
 
-  wait(1,sec);
+//   wait(1,sec);
   
 
-  moveToPoint(17,19,-1,1000,false);
-  step_BA_2pin++; //6
-  moveToPoint(35,15,1,1500,false);
-  moveToPoint(45,9,1,1500,true,6);
+//   moveToPoint(17,19,-1,1000,false);
+//   step_3pin++; //6
+//   moveToPoint(35,15,1,1500,false);
+//   moveToPoint(45,9,1,1500,true,6);
 
-  claw.spin(fwd,12,volt);
+//   claw.spin(fwd,12,volt);
 
-  wait(0.5,sec);
+//   wait(0.5,sec);
 
-  step_BA_2pin++; //7
+//   step_3pin++; //7
 
-  turnToAngle(-90,500);
+//   turnToAngle(-90,500);
 
-  moveToPoint(17,10,1,1500);
+//   moveToPoint(17,10,1,1500);
 
-  step_BA_2pin++; //8
+//   step_3pin++; //8
 
-  moveToPoint(-11.25,25.96,1000,false); // go to goal
+//   moveToPoint(-11.25,25.96,1000,false); // go to goal
 
-  wait(0.5,sec);
-  claw.spin(reverse,12,volt);
+//   wait(0.5,sec);
+//   claw.spin(reverse,12,volt);
 
 
-  stopChassis(coast);
+//   stopChassis(coast);
   
   
-}
+// }
+
+
+
 
 
 void lc_s(){
-  while(step_BA_2pin==0) wait(10,msec);
+  while(step_3pin==0) wait(10,msec);
     lift.spin(fwd,12,volt);
     wait(450,msec);
     lift.stop(hold);
-  while(step_BA_2pin==1) wait(10,msec);
+  while(step_3pin==1) wait(10,msec);
     lift.spin(reverse,3,volt);
     wait(500,msec);
     lift.stop(hold);
-  while(step_BA_2pin==2) wait(10,msec);
+  while(step_3pin==2) wait(10,msec);
     lift.spin(reverse,12,volt);
     wait(500,msec);
     lift.stop();
-  while(step_BA_2pin==3) wait(10,msec);
+  while(step_3pin==3) wait(10,msec);
     lift.spin(fwd,12,volt);
     wait(750,msec);
     lift.stop();
-  while(step_BA_2pin==4) wait(10,msec);
+  while(step_3pin==4) wait(10,msec);
     lift.spin(fwd,-3,volt);
     wait(500,msec);
     lift.stop();
-  while(step_BA_2pin==5) wait(10,msec);
+  while(step_3pin==5) wait(10,msec);
     lift.spin(reverse,12,volt);
     wait(500,msec);
     lift.stop();
-  while(step_BA_2pin==6) wait(10,msec);
+  while(step_3pin==6) wait(10,msec);
     lift.spin(fwd,12,volt);
     wait(950,msec);
     lift.stop();
-  while(step_BA_2pin==7) wait(10,msec);
+  while(step_3pin==7) wait(10,msec);
     lift.spin(fwd,-3,volt);
     wait(500,msec);
     lift.stop();
 
 }
-
-//auto calls the working two pin and then proceeds to score a third -- different variants will be made for different 3rd pin options
-void MSA_3pin(){
-  //sets heading to 90
-  inertial_sensor.setRotation(90, degrees);
-  wait(50, msec);
-  //runs 2 pin auton
-  A_2pin();
-  //3 pin starts
-  lift.spin(reverse,12,volt); //inititaes lift when going to score 3rd pin
-  wait(350,msec);
-  lift.stop(hold); //hold lift at top
-
-
-  //moveToPoint(45,15,1,3000,false,8);
-  wait(250,msec);
-  
-  moveToPoint(35,5,1,1500,false,2);
-  claw.spin(fwd,12,volt);
-  wait(100,msec);
-  lift.spin(fwd,12,volt);
-  wait(315,msec);
-  lift.stop();
-  
-/*
-  moveToPoint(36,5,1,2500,true);
-  claw.spin(fwd,12,volt);
-  wait(2000,msec);
-  lift.spin(fwd,12,volt); //inititaes lift when going to score 3rd pin
-  wait(100,msec);
-  lift.stop(hold); //hold lift at top
-  moveToPoint(11,8,1,2500,true);  //moves to goal
-  lift.spin(reverse,12,volt); //scores pin
-  wait(1000, msec);
-  lift.stop(brake);
-*/
-
-  stopChassis(coast);
-
-
-}
-
-
 
 void skills(){
   thread a(lc_s);
@@ -1180,10 +707,10 @@ void skills(){
   wait(700,msec);
   toggle_group.stop();
   
-  step_BA_2pin++; //1
+  step_3pin++; //1
 
   moveToPoint(18.25,7.5,1,2500,true,10);
-  step_BA_2pin++; //2
+  step_3pin++; //2
   
   wait(500,msec);
 

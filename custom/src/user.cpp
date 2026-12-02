@@ -397,7 +397,7 @@ void conD(){
 // =============================================================================
 
 void runAutonomous() {
-  int auton_selected = 3;
+  int auton_selected = 1;
   thread a(brainD);
   // thread b(conD);
   switch(auton_selected) {
@@ -408,7 +408,7 @@ void runAutonomous() {
     brainD();
       break;  
     case 3: 
-      MSA_3pin();
+    
       break;
     case 4: 
       
@@ -515,6 +515,7 @@ void runPreAutonomous() {
 
   double current_heading = inertial_sensor.heading();
   Brain.Screen.print(current_heading);
+  claw.spin(fwd,-12,volt);
   
   // odom tracking
   resetChassis();

@@ -391,6 +391,15 @@ void conD(){
   }
 }
 
+void motorStop(){
+  while(1){
+     if(controller_1.ButtonY.pressing()){
+      claw.stop();
+      clawRollers.stop();
+    }
+  }
+}
+
 
 // =============================================================================
 // RW Stuff
@@ -459,7 +468,7 @@ void runDriver() {
   thread rotation_display(rotationMeasure);
   thread stage_setter_thread(stageSetter);
   thread toggle_thread(toggleControl);
- 
+  thread stop_claw(motorStop);
   
 
     resetChassis();

@@ -431,7 +431,7 @@ void A_2pin(){
 
   claw.spin(reverse,12,volt);
   wait(500,msec);
-
+  lift.spin(fwd, 8,volt);
   //back up
   driveTo(-10,500);
   step_3pin++; //3

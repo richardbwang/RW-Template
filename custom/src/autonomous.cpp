@@ -374,19 +374,19 @@ int step_3pin = 0;
 void lc_3pin(){
   while(step_3pin==0) wait(10,msec);
     lift.spin(fwd,12,volt);
-    wait(200,msec);
+    wait(450,msec);
     lift.stop(hold);
   while(step_3pin==1) wait(10,msec);
     lift.spin(reverse,8,volt);
-    wait(350,msec);
+    wait(500,msec);
     lift.stop(hold);
   while(step_3pin==2) wait(10,msec);
     lift.spin(reverse,12,volt);
-    wait(500,msec);
+    wait(700,msec);
     lift.stop();
   while(step_3pin==3) wait(10,msec);
     lift.spin(fwd,12,volt);
-    wait(450,msec);
+    wait(650,msec);
     lift.stop();
   while(step_3pin==4) wait(10,msec);
     lift.spin(fwd,-8,volt);
@@ -443,9 +443,9 @@ void A_2pin(){
   claw.spin(reverse,12,volt);
   wait(250,msec);
 
-  moveToPoint(6,28,1,3000,false,12);
+  moveToPoint(6,28.5,1,3000,false,12);
   wait(250,msec);
-  moveToPoint(9,38,1,1500,false,6);
+  moveToPoint(9,38.5,1,1500,false,6);
   claw.spin(fwd,12,volt);
   wait(100,msec);
   step_3pin++; //4
@@ -460,8 +460,64 @@ void A_2pin(){
   claw.spin(reverse,12,volt);
 
 
+  stopChassis(coast);  
+}
 
 
+
+void A_2pin_Inverted(){
+  thread a(lc_3pin);
+  inertial_sensor.setRotation(-90, degrees);
+  
+  x_pos = 0;
+  y_pos = -1.5;
+
+
+  toggle_group.spin(fwd,12,volt);
+  claw.spin(fwd,12,volt);
+
+  wait(800,msec);
+  toggle_group.stop();
+ 
+
+
+  //score preload
+  step_3pin++; //1
+
+  moveToPoint(-14,14.5,1,2500,true,8);
+  driveTo(-2 ,750);
+  step_3pin++; //2
+
+  wait(500,msec);
+
+  claw.spin(reverse,12,volt);
+  wait(500,msec);
+  lift.spin(fwd, 8,volt);
+  //back up
+  driveTo(-12,500);
+  step_3pin++; //3
+  
+
+  wait(250,msec);
+
+  //go to 2nd pin
+  claw.spin(reverse,12,volt);
+  wait(250,msec);
+
+  moveToPoint(-7,28,1,3000,false,12);
+  moveToPoint(-7,30,1,1500,false,3);
+  claw.spin(fwd,12,volt);
+  wait(100,msec);
+  step_3pin++; //4
+  
+  wait(0.5,sec);
+
+  //score 2nd pin
+  turnToAngle(180,500);
+  moveToPoint(-12,8,1,2000,true,8);
+  step_3pin++; //5
+  wait(500,msec);
+  claw.spin(reverse,12,volt);
 
 
   stopChassis(coast);
@@ -497,6 +553,35 @@ void A_3pin(){
 
 
 }
+
+void A_3pin_Inverted(){
+ //sets heading to 90
+  inertial_sensor.setRotation(-90, degrees);
+  wait(50, msec);
+  //runs 2 pin auton
+  A_2pin_Inverted();
+  //3 pin starts
+  
+  driveTo(-10,500,false);
+  step_3pin++; //6
+  moveToPoint(-38,20,1,1500,false);
+  // moveToPoint(43,16,1,1000,true,4);
+  claw.spin(fwd,12,volt);
+  wait(500,msec);
+    step_3pin++; //7
+  turnToAngle(90,500);
+  moveToPoint(-18,17.5,1,1500,true,8);
+    step_3pin++; //8
+    wait(500,msec);
+    claw.spin(fwd,-12,volt);
+  
+
+  stopChassis(coast);
+
+
+}
+
+
 
 void NA_1pin(){
   thread a(lc_3pin);

@@ -50,7 +50,7 @@ distance back_sensor = distance(PORT19);
 
 
 motor rightLift = motor(PORT3,ratio36_1,false);
-motor leftLift = motor(PORT8,ratio36_1,true); //for test purposes, change back to false later-3
+motor leftLift = motor(PORT10,ratio36_1,true); //for test purposes, change back to false later-3
 motor_group lift = motor_group(rightLift,leftLift);
 
 motor claw = motor(PORT12,ratio18_1,true);

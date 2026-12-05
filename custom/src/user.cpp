@@ -237,17 +237,31 @@ void clawControl(){
   while(1){
       if(controller_1.ButtonL1.pressing()){
         clawDir = clawDir * -1;
-        if(clawDistance.objectDistance(mm)<50){
-          scale = 2;
-        }else{
-          scale = 1;
-        }
 
         claw.spin(fwd,12 * clawDir / scale, volt);
         while(controller_1.ButtonL1.pressing())wait(20,msec);
       
     }
   }
+}
+
+void clawControl2(){
+  int speed = 12;
+  int direction = 1;
+  while(1){
+    if(controller_1.ButtonL1.pressing()){
+      speed = 12;
+      direction = 1;
+    }else if(controller_1.ButtonL2.pressing()){
+      direction = direction * -1;
+       claw.spin(fwd,-12,volt);
+       while(controller_1.ButtonL2.pressing())wait(20,msec);
+    }else{
+      speed = 2;
+    }
+    if(direction==-1)speed=12;
+    claw.spin(fwd,speed*direction,volt);
+  } 
 }
 
 // void clawControl(){
@@ -278,25 +292,25 @@ void clawControl(){
 // }
 
 
-void clawControlPranoy(){
-  while(1){
-    if(controller_1.ButtonL1.pressing()){
-      clawOverride = true;
-      claw.spin(fwd, 12, volt);
-      clawRollers.spin(fwd, 12, volt);
-    }
-    else if(controller_1.ButtonL2.pressing()){
-      clawRollers.stop(coast);
-      claw.stop(coast);
-      clawOverride = false;
-    }
-    wait(20, msec);
-  }
-}
+// void clawControlPranoy(){
+//   while(1){
+//     if(controller_1.ButtonL1.pressing()){
+//       clawOverride = true;
+//       claw.spin(fwd, 100, pct);
+    
+//     }
+//     else if(controller_1.ButtonL2.pressing()){
+//       clawRollers.stop(coast);
+//       claw.stop(coast);
+//       clawOverride = false;
+//     }
+//     wait(20, msec);
+//   }
+// }
 
 void toggleControl(){
   while(1){
-    if(controller_1.ButtonL2.pressing()){
+    if(controller_1.ButtonA.pressing()){
       toggle_group.spin(fwd,12,volt);
     }
     else{
@@ -406,7 +420,7 @@ void motorStop(){
 // =============================================================================
 
 void runAutonomous() {
-  int auton_selected = 1;
+  int auton_selected = 4;
   thread a(brainD);
   // thread b(conD);
   switch(auton_selected) {
@@ -414,16 +428,16 @@ void runAutonomous() {
      A_3pin(); // test phase
       break;
     case 2:
-    brainD();
+    A_3pin_Inverted();
       break;  
     case 3: 
-    
+    A_2pin();
       break;
     case 4: 
-      
+    A_2pin_Inverted();
       break; 
     case 5:
-     
+      brainD();
       break;
     case 6:
       break;
@@ -436,18 +450,25 @@ void runAutonomous() {
   }
 }
 
-// controller_1 input variables (snake_case)
+// controller_1 input variables
 int ch1, ch2, ch3, ch4;
 bool l1, l2, r1, r2;
 bool button_a, button_b, button_x, button_y;
 bool button_up_arrow, button_down_arrow, button_left_arrow, button_right_arrow;
 int chassis_flag = 0;
 
-// --- Lift driver-control edge detection (previous-button states) ---
+// Lift driver-control edge detection 
 bool lift_up_prev = false, lift_down_prev = false;
 bool lift_low_prev = false, lift_med_prev = false;
 bool lift_high_prev = false, lift_top_prev = false;
 bool lift_home_prev = false;
+
+
+void claw_roller_thread(){
+  while(true){
+    clawRollers.spin(fwd,4,volt);
+  }
+}
 
 void runDriver() {
 
@@ -460,16 +481,17 @@ void runDriver() {
 
   // wait(3,sec);
 
-  // controller_1.rumble("---");
+  controller_1.rumble("---");
 
   thread lift_control_thread(liftControl);
-  thread claw_control_thread(clawControl);
-  // thread controller_display(conD);
+  thread claw_control_thread(clawControl2);
+  // thread controller_display(co3nD);
   thread rotation_display(rotationMeasure);
   thread stage_setter_thread(stageSetter);
   thread toggle_thread(toggleControl);
   thread stop_claw(motorStop);
   
+  thread claw_roller_thread(claw_roller_thread);
 
     resetChassis();
   if(using_horizontal_tracker && using_vertical_tracker) {

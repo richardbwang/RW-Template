@@ -53,8 +53,8 @@ motor rightLift = motor(PORT3,ratio36_1,false);
 motor leftLift = motor(PORT10,ratio36_1,true); //for test purposes, change back to false later-3
 motor_group lift = motor_group(rightLift,leftLift);
 
-motor claw = motor(PORT12,ratio18_1,true);
-motor clawRollers = motor(PORT13,ratio18_1,false);
+motor claw = motor(PORT13,ratio18_1,true);
+motor clawRollers = motor(PORT12,ratio18_1,true);
 distance clawDistance = distance(PORT13);
 
 

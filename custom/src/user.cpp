@@ -246,21 +246,30 @@ void clawControl(){
 }
 
 void clawControl2(){
-  int speed = 12;
+  float speed = 12;
   int direction = 1;
+  int clawSpeed = 12;
   while(1){
     if(controller_1.ButtonL1.pressing()){
       speed = 12;
       direction = 1;
     }else if(controller_1.ButtonL2.pressing()){
       direction = direction * -1;
-       claw.spin(fwd,-12,volt);
+      claw.spin(fwd,12*direction,volt);
        while(controller_1.ButtonL2.pressing())wait(20,msec);
+
     }else{
-      speed = 2;
+      speed = 1.0;
     }
-    if(direction==-1)speed=12;
-    claw.spin(fwd,speed*direction,volt);
+
+    if(claw.velocity(percent)<50){
+      claw.stop(hold);
+        
+      }else{
+        claw.spin(fwd,clawSpeed*direction,volt);
+      }
+
+    clawRollers.spin(fwd,speed,volt);
   } 
 }
 

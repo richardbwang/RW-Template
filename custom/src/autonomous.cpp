@@ -476,7 +476,7 @@ void A_2pin_Inverted(){
   toggle_group.spin(fwd,12,volt);
   claw.spin(fwd,12,volt);
 
-  wait(800,msec);
+  wait(1350,msec);
   toggle_group.stop();
  
 
@@ -503,6 +503,7 @@ void A_2pin_Inverted(){
   //go to 2nd pin
   claw.spin(reverse,12,volt);
   wait(250,msec);
+  clawRollers.spin(fwd,12,volt);
 
   moveToPoint(-7,28,1,3000,false,12);
   moveToPoint(-7,30,1,1500,false,3);
@@ -518,6 +519,7 @@ void A_2pin_Inverted(){
   step_3pin++; //5
   wait(500,msec);
   claw.spin(reverse,12,volt);
+  clawRollers.stop(coast);
 
 
   stopChassis(coast);

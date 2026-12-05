@@ -262,12 +262,13 @@ void clawControl2(){
     }
 
     claw.spin(fwd,12*direction,volt);
-    if(claw.velocity(percent)<50){
-      claw.stop(hold);
+    if(claw.velocity(percent)<20){
+          claw.spin(fwd,1*direction,volt);
     }
 
     if(direction = 1){
       clawRollers.spin(fwd,speed,volt);}
+      
   } 
 }
 

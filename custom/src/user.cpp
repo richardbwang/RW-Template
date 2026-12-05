@@ -266,7 +266,8 @@ void clawControl2(){
       claw.stop(hold);
     }
 
-    clawRollers.spin(fwd,speed,volt);
+    if(direction = 1){
+      clawRollers.spin(fwd,speed,volt);}
   } 
 }
 
